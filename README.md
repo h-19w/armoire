@@ -42,10 +42,10 @@ python3.12 -m venv venv312
 
 cp .env.example .env          # then set DATABASE_PASSWORD and FLASK_SECRET_KEY
 mysql -u root -p < sql/schema.sql
-mysql -u root -p amoire < sql/views.sql
-mysql -u root -p amoire < sql/routines.sql
-mysql -u root -p amoire < sql/seed.sql
-mysql -u root -p amoire < sql/seed_demo_wardrobe.sql
+mysql -u root -p armoire < sql/views.sql
+mysql -u root -p armoire < sql/routines.sql
+mysql -u root -p armoire < sql/seed.sql
+mysql -u root -p armoire < sql/seed_demo_wardrobe.sql
 
 ./venv312/bin/python app.py    # http://127.0.0.1:5000
 ```
