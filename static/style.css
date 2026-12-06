@@ -1332,3 +1332,10 @@ table.data thead th {
   vertical-align: middle !important;
 }
 table.data tbody tr:first-child td { padding-top: 18px; }
+
+
+
+[data-theme="night"] code {
+  background: var(--panel);
+  color: var(--ink);
+}
