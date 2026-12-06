@@ -1141,7 +1141,7 @@ def outfit_item_delete_by_key(public_id):
     flash("Outfit piece removed.", "success")
     return redirect(url_for("table_list", table_name="outfit_item"))
 
-
+@app.route("/settings", methods=["GET", "POST"])
 @app.route("/profile", methods=["GET", "POST"])
 @app.route("/profile/<public_id>", methods=["GET", "POST"])
 @login_required
@@ -1176,8 +1176,53 @@ def profile(public_id=None):
             except IntegrityError:
                 errors.append("Unable to use that email address.")
     profile_data.pop("password_hash", None)
-    return render_template("profile_form.html", profile=profile_data, errors=errors, form=form)
+    # return render_template("profile_form.html", profile=profile_data, errors=errors, form=form)
+    return render_template("account_settings.html", profile=profile_data, errors=errors, form=form)
 
+@app.post("/settings/delete")
+@login_required
+@limiter.limit("3 per hour")
+def account_delete():
+    uid = current_user()["user_id"]
+    account = one(
+        "SELECT username, password_hash FROM user WHERE user_id = %s",
+        (uid,),
+    )
+
+    password = request.form.get("current_password", "")
+    confirmation = request.form.get("confirm_username", "").strip()
+
+    try:
+        password_ok = hasher.verify(account["password_hash"], password)
+    except (VerifyMismatchError, VerificationError):
+        password_ok = False
+
+    if not password_ok or confirmation != account["username"]:
+        flash("Enter your current password and username to confirm account deletion.", "error")
+        return redirect(url_for("profile"))
+
+    with connect_db() as conn:
+        cur = conn.cursor()
+        try:
+            cur.execute("DELETE FROM wear_history WHERE user_id = %s", (uid,))
+            cur.execute(
+                "DELETE oi FROM outfit_item oi "
+                "LEFT JOIN outfit o ON o.outfit_id = oi.outfit_id "
+                "LEFT JOIN clothing_item ci ON ci.item_id = oi.item_id "
+                "WHERE o.user_id = %s OR ci.user_id = %s",
+                (uid, uid),
+            )
+            cur.execute("DELETE FROM clothing_item WHERE user_id = %s", (uid,))
+            cur.execute("DELETE FROM outfit WHERE user_id = %s", (uid,))
+            cur.execute("DELETE FROM user WHERE user_id = %s", (uid,))
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+
+    app.logger.info("account_deleted user_id=%s", uid)
+    session.clear()
+    return redirect(url_for("login"))
 
 @app.get("/assets/demo/<path:filename>")
 def demo_asset(filename):
