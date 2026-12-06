@@ -1339,3 +1339,16 @@ table.data tbody tr:first-child td { padding-top: 18px; }
   background: var(--panel);
   color: var(--ink);
 }
+/* settings: paragraphs inside a card sit closer than section decks */
+.card .deck { margin-bottom: 18px; font-size: 13.5px; }
+.card form label { display: block; margin-bottom: 14px; font-size: 13px; color: var(--ink-2); }
+.card form input { display: block; width: 100%; margin-top: 6px; }
+.card .record-actions { border-top: 0; padding-top: 4px; }
+
+/* the destructive action needs to read as destructive after dark too */
+[data-theme="night"] .btn-danger {
+  color: #FFB3A6 !important;
+  border-color: rgba(255, 140, 125, .45) !important;
+  background: rgba(255, 120, 105, .10) !important;
+}
+[data-theme="night"] .btn-danger:hover { background: rgba(255, 120, 105, .18) !important; }
