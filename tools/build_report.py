@@ -212,7 +212,11 @@ QUERY_GROUPS = [
      "which contradicts itself. The lecturer corrected it on 3 December 2026 to "
      "\u201cthree join queries must be included out of which two must be outer joins\u201d. "
      "Q07 is an inner join, Q08 a left outer join and Q09 a right outer join. "
-     "Q09b is an extra, not required, and shows the standard FULL OUTER JOIN emulation."),
+     "Q09b is an extra, not required, and shows the standard FULL OUTER JOIN emulation. "
+     "In the Q08 result three rows carry an empty outfit column \u2014 the black silk scarf, "
+     "the cream trousers and the grey scarf are used by no outfit at all. Those empty cells are "
+     "the finding, not missing data: an inner join would have silently dropped exactly those "
+     "three rows, which is why the query has to be an outer join."),
     ("7. Nested queries", ["Q10", "Q11", "Q12"],
      "Requirement 7 asks for three queries with an inner and an outer query."),
     ("8. Group by and having", ["Q13", "Q14"],
