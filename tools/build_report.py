@@ -443,14 +443,27 @@ def main():
         ("app_09_categories_list.png", "Figure 20 — the continuous form for CATEGORY."),
         ("app_10_category_form.png", "Figure 21 — the record form for CATEGORY, reachable only by an administrator."),
         ("app_11_outfit_item_form.png", "Figure 22 — the record form for OUTFIT_ITEM."),
-        ("app_12_profile.png", "Figure 23 — the record form for APP_USER: the signed-in user's own row."),
+        ("app_12_profile.png", "Figure 23 — account settings: the signed-in user's own row, with a guarded delete."),
         ("app_13_report_wear.png", "Figure 24 — report 1: wear frequency. Printable."),
         ("app_14_report_outfits.png", "Figure 25 — report 2: outfits and their pieces. Printable."),
+        ("app_15_insights.png", "Figure 26 — insights: the month at a glance, and the wardrobe by category and colour."),
     ]
     for name, cap in app_shots:
         body(doc, "")
         shot(doc, f"docs/screenshots/{name}", 6.3)
         caption(doc, cap)
+
+    body(doc, "")
+    h2(doc, "Beyond the required screens")
+    body(doc,
+         "Two screens exist because the data asked for them. The suggestion on the dashboard takes "
+         "a city: the coordinate set is closed, so a city can only ever be one of eight, and the "
+         "rule behind the suggestion re-runs against that city's temperature and condition. The "
+         "insights screen draws a month from the wear log and two distributions of the wardrobe "
+         "itself - pieces by category and by colour - because a wardrobe of six pairs of shoes and "
+         "one coat says something the wear counts alone do not. The account settings screen is the "
+         "one place where a user can delete their own row, and it asks for the password and the "
+         "username before the cascading delete runs.")
 
     doc.add_page_break()
 
@@ -468,7 +481,7 @@ def main():
 
     body(doc, "")
     shot(doc, "docs/member_a/screenshots/14_Application_Account_Grants_Redacted.png", 6.3)
-    caption(doc, "Figure 26 — the application connects with a least-privilege account.")
+    caption(doc, "Figure 27 — the application connects with a least-privilege account.")
 
     body(doc, "")
     h2(doc, "Test plan — section 5.7")
@@ -510,6 +523,10 @@ def main():
         "We also learned how much of a database exercise is decided before any SQL is written: "
         "the order the scripts run in, whether images live inside the static folder, and whether "
         "the seed data can actually demonstrate a trigger, all shape what can be shown at the end.",
+        "Finally, a defect found in review shows why the demo account hid it: a user with clothes "
+        "but no wear records divided by zero on the dashboard, because the most-worn bar used the "
+        "highest wear count as its denominator. The fix guards the denominator, and a regression "
+        "test now renders that exact shape without creating a user or touching the database.",
     ]
     for paragraph in SUMMARY:
         body(doc, paragraph)
