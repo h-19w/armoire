@@ -38,7 +38,15 @@
 
     if (field.type === "file") {
       const file = field.files && field.files[0];
-      if (!file) return true;
+      // the input is transparent inside the drop zone, so the browser's own
+      // "please select a file" bubble has nowhere to appear: say it ourselves
+      if (!file) {
+        if (field.required) {
+          fieldError(field, "Choose a photo.");
+          return false;
+        }
+        return true;
+      }
       if (!ALLOWED.includes(file.type)) {
         fieldError(field, "Use a JPG, PNG or WebP image.");
         return false;

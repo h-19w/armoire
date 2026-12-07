@@ -16,7 +16,7 @@
   </div>
 {% endif %}
 
-<form method="post" enctype="multipart/form-data" class="record-form" data-validate>
+<form method="post" enctype="multipart/form-data" class="record-form" data-validate novalidate>
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
   <div class="record-main">
