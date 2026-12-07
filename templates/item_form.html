@@ -83,7 +83,7 @@
       {% endif %}
       <label class="dropzone">
         <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp" {% if not item %}required{% endif %}>
-        <span>{{ 'Choose a different photo' if item else 'Choose a photo' }}</span>
+        <span data-file-name>{{ 'Choose a different photo' if item else 'Choose a photo' }}</span>
       </label>
       <p class="fine">JPG, PNG or WebP · max 5 MB · stored privately, served only through your account.</p>
     </fieldset>
