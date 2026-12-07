@@ -97,3 +97,9 @@
     });
   });
 })();
+
+  // The content policy forbids inline handlers, so the print buttons cannot
+  // call window.print() themselves. They carry a data-print attribute instead.
+  document.querySelectorAll("[data-print]").forEach(function (button) {
+    button.addEventListener("click", function () { window.print(); });
+  });
