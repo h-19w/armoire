@@ -47,8 +47,14 @@
         }
         return true;
       }
-      if (!ALLOWED.includes(file.type)) {
-        fieldError(field, "Use a JPG, PNG or WebP image.");
+      // a file can arrive with no MIME type at all (some exports and renamed
+      // files), so the extension decides when the type is missing
+      const byType = ALLOWED.includes(file.type);
+      const byName = !file.type && /\.(jpe?g|png|webp)$/i.test(file.name || "");
+      if (!byType && !byName) {
+        fieldError(field, /\.heic$/i.test(file.name || "")
+          ? "iPhone photos are HEIC. Take a screenshot, or export the photo as JPG."
+          : "Use a JPG, PNG or WebP image.");
         return false;
       }
       if (file.size > MAX_IMAGE_BYTES) {
