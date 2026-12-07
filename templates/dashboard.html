@@ -145,13 +145,15 @@
     <div class="card-head"><h2>Most worn</h2></div>
     {% if most_worn %}
       <ul class="bar-list">
-      {# the denominator is the most-worn piece; a wardrobe with items but no
-         wear records yet has none, and dividing by zero took the page down #}
-      {% set top = most_worn[0].wear_count or 1 %}
       {% for m in most_worn %}
         <li>
           <span class="bar-label">{{ m.name }}</span>
-          {% set pct = (((m.wear_count / top) * 20)|round(0, 'floor')|int) * 5 %}<span class="bar"><span class="w-{{ pct }}"></span></span>
+          {% if most_worn[0].wear_count > 0 %}
+            {% set pct = (((m.wear_count / most_worn[0].wear_count) * 20)|round(0, 'floor')|int) * 5 %}
+          {% else %}
+            {% set pct = 0 %}
+          {% endif %}
+          <span class="bar"><span class="w-{{ pct }}"></span></span>
           <span class="bar-val">{{ m.wear_count }}</span>
         </li>
       {% endfor %}
