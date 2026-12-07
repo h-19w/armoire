@@ -1,165 +1,171 @@
 # Member D 的环节（第一个讲，约 2 分半）
 
 > 顺序：**D（界面）→ C（Flask 后台）→ A（ERD/视图/触发器）→ B（查询/测试/总结）**
-> 你是开场，负责：**让人看懂这是什么产品**，然后把话筒交给 C。
+> 你负责：**让人看懂这是什么产品**，然后把话筒交给 C。
+> 英文全部是简单句，念的时候慢一点，一句一停。
 
 ---
 
 ## 时间分配（2:30）
 
-| 段落 | 时长 | 目的 |
-|---|---|---|
-| ① 开场 + 产品是什么 | 25s | 一句话说清 |
-| ② 落地页 + 登录 | 20s | 建立可信度 |
-| ③ 仪表盘（含换城市） | 45s | **全场最有画面感的一段** |
-| ④ 衣橱 + 上传 | 35s | 展示"电子衣橱" |
-| ⑤ 创建穿搭 | 25s | 展示多对多 |
-| ⑥ 交接给 C | 10s | 把话筒递出去 |
+| 段落 | 时长 |
+|---|---|
+| ① 开场 | 25 秒 |
+| ② 落地页 + 登录 | 20 秒 |
+| ③ 仪表盘 + 换城市 | 45 秒 |
+| ④ 衣橱 + 上传 | 35 秒 |
+| ⑤ 创建穿搭 | 25 秒 |
+| ⑥ 交给 C | 10 秒 |
 
 ---
 
 ## ① 开场（25 秒）
 
-**"Every wardrobe has the same problem: plenty of clothes, no idea what to wear. ARMOIRE is a wardrobe that keeps its own count."**
+**"Most people have a lot of clothes. But they still do not know what to wear."**
 
-> 每个衣柜都有同一个问题：衣服很多，但不知道穿什么。ARMOIRE 是一个自己会记账的衣柜。
+> 大多数人有不少衣服，但还是不知道穿什么。
 
-**"I built the interface. Behind it are six tables, two views, seven triggers and one cursor — A and B will show you those. First, what a user actually sees."**
+**"Armoire is a wardrobe app. It remembers what you wear."**
 
-> 我做界面。界面背后是六张表、两个视图、七个触发器和一个游标——A 和 B 会展示那些。先看用户实际看到什么。
+> Armoire 是一个衣柜应用。它会记住你穿了什么。
 
-**这句很重要**：一句话划清边界，说明你不讲 SQL 是因为分工，不是因为不会。
+**"I made the screens. The database has six tables, two views, seven triggers and one cursor. A and B will show you the database. First, I will show you the app."**
+
+> 我做界面。数据库有六张表、两个视图、七个触发器、一个游标。A 和 B 会讲数据库。我先给你看这个应用。
+
+**这句最重要**：一句话说明分工，你不用讲 SQL。
 
 ---
 
 ## ② 落地页 + 登录（20 秒）
 
-**操作**：停在落地页，不要立刻登录。
+**操作：** 停在落地页，先别登录。
 
-**"A visitor sees what the product does before signing in — the proposition, the four pieces, the numbers."**
+**"Before you log in, you can see what the app does."**
 
-> 访客在登录前就能看懂产品做什么。
+> 登录之前，你就能看到这个应用是做什么的。
 
 **点 Join ARMOIRE → 登录 demo_user_4**
 
-**"Passwords are hashed, sessions are server-side, and C will cover that side."**
+**"We check the password and save your session. C will talk about this part."**
 
-> 密码是哈希的、会话在服务端——这部分 C 讲。
+> 我们验证密码、保存会话。这部分 C 讲。
 
-**别展开安全**，那是 C 的。
+**别展开，马上进仪表盘。**
 
 ---
 
 ## ③ 仪表盘（45 秒）⭐ 最重要
 
-**先指四个数字。**
+**指着四个数字：**
 
-**"Utilisation: nine of twelve pieces have been worn. Four have not been out in ninety days. And a hint of what is behind this: that number comes from a stored procedure with a cursor."**
+**"This is your wardrobe in four numbers. Nine of twelve pieces have been worn. Four pieces have not been worn for ninety days."**
 
-> 利用率：12 件里 9 件穿过。4 件九十天没动过。剧透一句：最后这个数是一个游标存储过程算的。
+> 这是你衣柜的四个数字。12 件里有 9 件穿过。4 件九十天没穿过。
 
-**然后换城市——这是你的高光。**
+**"That last number comes from a small program inside the database. A will show it."**
 
-**操作**：点 `Beijing ▾` → 选 `Singapore`
+> 最后这个数字来自数据库里的一个小程序，A 会展示。
 
-**"Pick a city and the suggestion re-runs against that city's weather. Temperature sets the season window, rain excludes the casual shoes, and the least-worn piece wins the tie."**
+**换城市——这是你最好的部分。**
 
-> 换城市，推荐按那座城市的天气重算：温度定季节范围、下雨排除休闲鞋、剩下的选穿得最少的。
+**操作：** 点 `Beijing ▾` → 选 `Singapore`
 
-**"No AI service — it is a rule you can read, and it tells you which condition decided."**
+**"Now I change the city. The app gets the weather for this city and picks a new outfit."**
 
-> 没有 AI 服务。规则是可以读的，而且它告诉你哪个条件起的作用。
+> 现在我换城市。应用会查这个城市的天气，然后重新选一套。
 
-**点刷新图标**：
+**"It is hot and rainy in Singapore. So no coat, and no sneakers."**
 
-**"And this steps to another combination from the same closet — it never invents a piece."**
+> 新加坡很热还下雨。所以没有大衣，也没有运动鞋。
 
-> 这个会换另一套组合，但只用衣柜里有的，不会凭空造。
+**点刷新图标：**
+
+**"I can ask for another one. But it only uses clothes in my wardrobe."**
+
+> 我可以再要一套。但它只从我的衣柜里选。
 
 ---
 
 ## ④ 衣橱 + 上传（35 秒）
 
-**操作**：Closet → 搜索框输入 `wool` → 选 Season = Winter
+**操作：** Closet → 搜索框输入 `wool`
 
-**"The closet is a grid, and the search covers name, colour, season, style and tags."**
+**"I can search by name, colour, season, style or tag."**
 
-> 衣橱是网格，搜索覆盖名字、颜色、季节、风格、标签。
+> 我可以按名字、颜色、季节、风格或标签搜索。
 
-**操作**：Add item → 上传白底图 → 保存
+**操作：** Add item → 上传一张白底照片 → 保存
 
-**"On upload, a plain-background photo is cut out, so the closet reads as objects rather than snapshots."**
+**"If the background is white, the app cuts it out. Then the closet looks clean."**
 
-> 上传时白底照片会被抠图，所以衣橱看起来是"物件"，不是"照片"。
+> 如果背景是白的，应用会把它抠掉。这样衣橱看起来就干净。
 
-**如果图抠失败**（边缘不干净）：**笑着承认**——
+**如果抠失败了，笑着说：**
 
-> "It only cuts when the border is mostly light; otherwise it keeps the photo, which is better than a ragged edge."
+**"If the background is not white, we keep the photo. That is better than a bad cut."**
 
-> 只有边缘大部分是浅色才抠，否则保留原图——总比抠得毛毛糙糙好。
+> 如果背景不是白的，我们就保留原图。总比抠得很难看好。
 
 ---
 
 ## ⑤ 创建穿搭（25 秒）
 
-**操作**：Outfits → New → 选几件 → 保存
+**操作：** Outfits → New → 选几件 → 保存
 
-**"An outfit is a set of your own pieces. This screen is the only place the many-to-many link is written — and A will show the constraint that keeps an outfit and its pieces with one owner."**
+**"An outfit is a group of my own clothes. I pick them here."**
 
-> 一套穿搭就是你自己几件衣服的组合。这个页面是唯一写入"多对多"关系的地方——保证穿搭和单品属于同一个人的约束，A 会讲。
+> 一套穿搭就是我自己几件衣服的组合。我在这里选。
 
-**这句是给 A 的引子**，说完立刻交接。
+**"The database also checks that all the pieces belong to me. A will show you how."**
 
----
+> 数据库还会检查这些衣服是不是都属于我。A 会讲怎么做。
 
-## ⑥ 交接（10 秒）
-
-**"That is the interface. C will show what happens between this page and the database."**
-
-> 界面就是这些。接下来 C 讲页面和数据库之间发生了什么。
-
-**说完就坐/退**，不要补话。
+**说完立刻交给 C。**
 
 ---
 
-## ⚠️ 不要讲的内容（留给别人）
+## ⑥ 交给 C（10 秒）
 
-| 内容 | 归谁 |
+**"That is the app. Now C will show you what happens between the page and the database."**
+
+> 这就是这个应用。接下来 C 会讲页面和数据库之间发生了什么。
+
+**说完就停，不要补话。**
+
+---
+
+## ⚠️ 别人问数据库，你就这样答
+
+| 老师问 | 你说 |
 |---|---|
-| SQL 语句、JOIN 类型、外连接 | **B** |
-| ERD、视图、触发器、游标的实现 | **A** |
-| Flask 路由、会话、CSRF、限流 | **C** |
+| SQL / join / 外连接 | **"That is B's part. He can show you the query."**（那是 B 的部分） |
+| ERD / 触发器 / 视图 | **"That is A's part."**（那是 A 的部分） |
+| Flask / CSRF / 限流 | **"That is C's part."**（那是 C 的部分） |
 
-**如果老师在你这一段就问 SQL**，正确回应：
-
-> "That is B's part — he can show you the exact query. From the interface side, what you see is the result."
-
-> 那是 B 的部分，他能给你看具体查询。从界面这边，你看到的是结果。
-
-**不要硬答**——分工明确反而显得团队组织得好。
+**不要硬答。** 分工说清楚，反而显得团队有组织。
 
 ---
 
-## 可能被问你（界面范围内）
+## 可能问你（只关于界面）
 
-**Q: 前端用什么框架？**
-> "No framework. One stylesheet, server-rendered templates. No client-side data fetching, so the security boundary stays in one place."
+**Q: Did you use a framework?**
+> "No. One CSS file. The pages are made on the server."
 
-**Q: 为什么有日间/夜间？**
-> "It is the same layout with different token values — day and night are one design system, not two."
+**Q: Is there a dark mode?**
+> "Yes. It is the same layout with different colours."
 
-**Q: 手机上能用吗？**
-> "Yes. Tables become labelled rows below 720px, inputs go to 16px so iOS does not zoom, and the grids drop to two columns."
+**Q: Does it work on a phone?**
+> "Yes. The tables become lists, and the buttons get bigger."
 
-**Q: 这些图是 AI 生成的吗？**
-> "The cut-out is a flood fill from the light border, not a model. If the border is not mostly light, the photo is kept unchanged."
+**Q: Is the photo cut by AI?**
+> "No. It looks at the border. If the border is light, it cuts. Else it keeps the photo."
 
 ---
 
-## 上台前 60 秒检查
+## 上台前 60 秒
 
-- [ ] 服务在跑，浏览器打开 `127.0.0.1:5000`
-- [ ] **处于登出状态**（第一屏必须是落地页）
-- [ ] 桌面上有一张白底衣物图
-- [ ] 记住两句话：开场那句、交接那句
-- [ ] 记住换城市的操作路径（Beijing → Singapore）
+- [ ] 服务在跑，页面是**登出状态**
+- [ ] 桌面有一张**白底**衣服图（JPG 或 PNG，小于 5 MB）
+- [ ] 记住两句：开场那句、交给 C 那句
+- [ ] 练一遍：Beijing → Singapore
