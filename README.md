@@ -1,5 +1,5 @@
 # ARMOIRE — a wardrobe that keeps its own count
-
+ 
 A multi-user web application where each person photographs their clothes,
 classifies them (category, colour, season, style, tags), builds outfits from
 them, and logs what they wore on which day. The app then reports what the
