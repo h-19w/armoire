@@ -5,7 +5,7 @@ classifies them (category, colour, season, style, tags), builds outfits from
 them, and logs what they wore on which day. The app then reports what the
 wardrobe is actually doing: what gets worn, what has gone quiet, and what a
 pair of shoes has seen in its life.
-
+ 
 Built for **CPS 3740 — Database Systems**, as a final project.
 Python (Flask) + MySQL, no ORM: the SQL is written by hand.
 
